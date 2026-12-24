@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Snow trip packing</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151c);--ink:light-dark(#17202e,#eef2f8);--dim:light-dark(#566174,#a9b3c4);--line:light-dark(#1a2a4a24,#ffffff26);--drift:light-dark(#dce9ff,#19294a);--c:#1f5fe0;--far:#5b8df0;--mid:#1748b0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-who=santi]{--c:#12804a;--far:#4bae7c;--mid:#0c5e36;--drift:light-dark(#d9f3e3,#143524)}
+[data-who=mari]{--c:#7a3fd0;--far:#a67ee6;--mid:#5a2aa3;--drift:light-dark(#ebdfff,#2c1f4d);--tint:light-dark(#f1e9ff,#251c38)}
+*{box-sizing:border-box;min-width:0}
+small{font-weight:400}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,nav,#left{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif}
+.w{max-width:960px;margin:auto;padding-inline:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-who="diego">
+<style>
+header{background:var(--c);color:#fff;position:relative;overflow:hidden;padding:28px 0 200px;transition:background .25s}
+header svg{position:absolute;bottom:-1px;left:calc(50% - 500px);left:round(50% - 500px,1px);width:1000px;height:210px;overflow:visible;display:block}
+header .w{position:relative;z-index:1}
+h1{font-size:clamp(34px,7vw,50px);font-weight:600;line-height:1.05;margin:0}
+header p{margin:6px 0 20px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:440px}
+nav button{font:600 18px Fredoka,system-ui,sans-serif;min-height:48px;border:2px solid #fff;border-radius:24px;background:transparent;color:#fff;cursor:pointer}
+nav button[aria-pressed=true]{background:#fff;color:var(--mid)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+nav button:focus-visible{outline-color:#fff}
+</style>
+<header>
+  <div class="w">
+    <h1>Snow trip packing</h1>
+    <p>December 26 to 30. Tap your name.</p>
+    <nav id="tabs" aria-label="Whose list">
+      <button id="t-diego" data-p="diego" aria-pressed="true">Diego</button>
+      <button id="t-santi" data-p="santi" aria-pressed="false">Santi</button>
+      <button id="t-mari" data-p="mari" aria-pressed="false">Mari</button>
+    </nav>
+  </div>
+  <svg id="scene" viewBox="0 0 1000 210" aria-hidden="true"></svg>
+</header>
+<style>
+#snow{position:relative;isolation:isolate;overflow:hidden;min-height:60vh}
+#snow::before,#snow::after{content:"";position:absolute;inset:0;z-index:-1}
+#snow::before{background:var(--drift);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='560' viewBox='0 0 1200 560' preserveAspectRatio='none'%3E%3Cpath d='M0 150Q300 60 600 150T1200 150V330Q900 420 600 330T0 330Z'/%3E%3Cpath opacity='.55' d='M0 330Q300 420 600 330T1200 330V430Q900 500 600 420T0 430Z'/%3E%3C/svg%3E") 50% 0/1200px 560px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='560' viewBox='0 0 1200 560' preserveAspectRatio='none'%3E%3Cpath d='M0 150Q300 60 600 150T1200 150V330Q900 420 600 330T0 330Z'/%3E%3Cpath opacity='.55' d='M0 330Q300 420 600 330T1200 330V430Q900 500 600 420T0 430Z'/%3E%3C/svg%3E") 50% 0/1200px 560px}
+#snow::after{background:var(--far);opacity:.18;-webkit-mask:var(--flakes) 50% 0/380px 420px;mask:var(--flakes) 50% 0/380px 420px;--flakes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='380' height='420'%3E%3Cdefs%3E%3Cg id='a'%3E%3Cpath id='b' d='M0 0V-20M0-12l-5-5M0-12l5-5' fill='none' stroke='%23000' stroke-width='2.500' stroke-linecap='round'/%3E%3Cuse xlink:href='%23b' transform='rotate(60)'/%3E%3Cuse xlink:href='%23b' transform='rotate(120)'/%3E%3Cuse xlink:href='%23b' transform='rotate(180)'/%3E%3Cuse xlink:href='%23b' transform='rotate(240)'/%3E%3Cuse xlink:href='%23b' transform='rotate(300)'/%3E%3C/g%3E%3C/defs%3E%3Cuse xlink:href='%23a' transform='translate(330 70) scale(1.400)'/%3E%3Cuse xlink:href='%23a' transform='translate(160 190) scale(.8) rotate(15)'/%3E%3Cuse xlink:href='%23a' transform='translate(270 330) scale(1.100) rotate(10)'/%3E%3Cuse xlink:href='%23a' transform='translate(50 340) scale(.9)'/%3E%3Ccircle cx='70' cy='90' r='4'/%3E%3Ccircle cx='220' cy='60' r='3'/%3E%3Ccircle cx='350' cy='230' r='4'/%3E%3Ccircle cx='150' cy='390' r='3'/%3E%3C/svg%3E")}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px}
+#left{font-size:26px;font-weight:600;margin:0}
+#reset{flex:none;white-space:nowrap;font:700 15px "Nunito Sans",system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);cursor:pointer}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 8px}
+#fill{height:100%;width:0;background:var(--c);border-radius:6px;transition:width .25s}
+#lists{display:flex;flex-wrap:wrap;align-items:flex-start;gap:28px 36px;padding:16px 0 56px}
+section{flex:1 1 320px}
+.ic{flex:none;width:46px;height:46px;border-radius:50%;padding:7px;background:light-dark(#fff,#e8edf8);box-shadow:0 1px 5px #1a2a4a2e;fill:none}
+label em{font:700 13px "Nunito Sans",system-ui,sans-serif;background:var(--c);color:#fff;border-radius:10px;padding:2px 9px;margin-right:8px;display:inline-block}
+h2{font-size:22px;font-weight:600;margin:0 0 4px}
+label{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+input{appearance:none;background:var(--bg);flex:none;width:28px;height:28px;margin:0;border:2px solid var(--dim);border-radius:9px;cursor:pointer}
+input:checked{border-color:var(--c);background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l5 5 9-11'/%3E%3C/svg%3E") center/22px no-repeat}
+label:last-child{border:0}
+label span{flex:1}
+label b{display:block}
+small{font-size:14px;color:var(--dim)}
+label i{font:600 17px Fredoka,system-ui,sans-serif}
+label:has(:checked) .ic{opacity:.45}
+label:has(:checked) b{text-decoration:line-through;color:var(--dim)}
+</style>
+<main id="snow"><div class="w">
+  <div class="top"><p id="left" aria-live="polite"></p><button id="reset">Uncheck all</button></div>
+  <div class="bar"><div id="fill"></div></div>
+  <div id="lists"></div>
+</div></main>
+<script>
+{
+const snow = [
+  ['goggles','Goggles',1,'Low-light lens if you have one. Clouds and snow are forecast.'],
+  ['jacket','Waterproof snow jacket',1],
+  ['snowpants','Snow pants',1],
+  ['thermal-tops','Thermal tops','1 or 2','Bring at least one. The second is optional.'],
+  ['thermal-bottoms','Thermal bottoms','1 or 2','Bring at least one. The second is optional.'],
+  ['fleece','Fleece or hoodie',1,'Goes under the jacket'],
+  ['snow-socks','Snowboard socks',2,'Pairs',1],
+  ['mittens','Mittens or snow gloves',1,'Spare pair if you have one'],
+  ['balaclava','Balaclava',1,'Like a ski mask or face cover'],
+  ['beanie','Beanie',1,'',1],
+  ['boots','Waterproof boots for walking',1],
+  ['sunscreen','Sunscreen and SPF lip balm',1],
+  ['ticket','Lift ticket or pass, and ID',1]
+];
+const clothes = [
+  ['underwear','Boxers',6,'One per day plus a spare'],
+  ['socks','Everyday socks',5,'Pairs'],
+  ['pants','Pants',3,'Wear one on the drive up'],
+  ['sweaters','Sweaters or hoodies',3],
+  ['tshirts','T-shirts',4],
+  ['pajamas','Pajamas',1],
+  ['warm-jacket','Warm everyday jacket',1,'So the snow jacket can dry'],
+  ['sneakers','Sneakers',1,'Wear these on the drive'],
+  ['slippers','Slippers or slides',1,'For inside the house'],
+  ['toiletries','Toothbrush, deodorant, toiletries',1],
+  ['charger','Phone charger',1],
+  ['medicine','Any medicine you take',1]
+];
+const lists = {
+  diego: [['Snow gear', snow], ['Clothes and basics', clothes]],
+  santi: [['Snow gear', snow], ['Clothes and basics', clothes]],
+  mari: [['Snow gear', snow]]
+};
+/* Most icons: Microsoft Fluent Emoji, MIT License, Copyright (c) Microsoft Corporation. The rest are original. */
+const icons = {
+  'goggles':'<g fill="none"><path fill="#5235a6" d="M19.455 24.44c-.521 0-1.057-.015-1.6-.032c-.592-.017-1.211-.036-1.86-.036c-7.074 0-10.928-2.949-13.3-10.178c-.823-2.512-.789-4.372.1-5.686c1.325-1.95 4.1-2.12 6.785-2.284c2.084-.128 4.238-.26 5.254-1.219c3.39-3.2 7.778-3.922 11.184-1.853c2.634 1.6 4.9 5.255 3.345 10.7a25.1 25.1 0 0 1-3.6 7.873c-1.703 2.359-3.847 2.715-6.308 2.715m2.386-20.446a8.35 8.35 0 0 0-5.635 2.465C14.663 7.916 12.14 8.071 9.7 8.22c-2.2.134-4.48.274-5.253 1.412c-.513.756-.466 2.082.142 3.939c2.079 6.333 5.275 8.8 11.4 8.8c.669 0 1.309.019 1.919.037c3.148.093 4.854.054 6.231-1.851a23.2 23.2 0 0 0 3.3-7.248c1.041-3.655.1-6.891-2.46-8.447a6 6 0 0 0-3.138-.868"/><path fill="#00a6ed" d="M17 13.892h7.99c2.77 0 5.01 2.24 5.01 5.01v5.07c0 3.32-2.69 6.01-6.01 6.01h-2.55c-1.49 0-2.86-.84-3.53-2.18l-.46-.92c-.28-.54-.84-.89-1.45-.89c-.62 0-1.18.34-1.45.89l-.46.92a3.95 3.95 0 0 1-3.53 2.18H8.01c-3.32 0-6.01-2.69-6.01-6.01v-5.07c0-2.77 2.24-5.01 5.01-5.01z"/><path fill="#83cbff" d="M24.99 16.072H7.01c-2.77 0-5.01 2.24-5.01 5.01v1.92c0 2.65 2.15 4.8 4.8 4.8h3.76c1.5 0 2.86-.85 3.53-2.18l.46-.92c.27-.55.83-.89 1.45-.89s1.17.35 1.45.89l.46.92a3.95 3.95 0 0 0 3.53 2.18h3.76c2.65 0 4.8-2.15 4.8-4.8v-1.92c0-2.77-2.24-5.01-5.01-5.01"/><path fill="#aeddff" d="M12.707 19.7a1 1 0 0 0-1.414-1.415l-6.49 6.49a1 1 0 1 0 1.414 1.414zm15 0a1 1 0 0 0-1.414-1.415l-6.49 6.49a1 1 0 0 0 1.414 1.414z"/></g>',
+  'mittens':'<g fill="none"><path fill="#6b438b" d="M26.148 9.054c-.79-.41-1.75-.1-2.16.69l-1.83 3.62l-.67-2.68c-.01-.08-.02-.16-.04-.24l-1.76-6.56c-.22-.83-1.06-1.39-1.9-1.19c-.87.21-1.39 1.09-1.16 1.94l1.57 5.85l-.4.14l-2.23-7.44c-.25-.83-1.1-1.36-1.94-1.13c-.86.23-1.36 1.13-1.1 1.98l2.29 7.63l-.3.1l-2.54-6.66c-.31-.81-1.19-1.28-2.01-1c-.84.29-1.28 1.22-.96 2.05l2.51 6.62l-.44.15l-1.92-4.51a1.58 1.58 0 0 0-2.07-.83a1.58 1.58 0 0 0-.83 2.07l1.84 4.32l2.57 7.29l.02-.01l2.14 6.07a2.467 2.467 0 0 0 3.15 1.51l8.89-3.13a2.467 2.467 0 0 0 1.51-3.15l-1.64-4.64c.03-.25.05-.5.07-.75c.1-1.4.83-3.24 2.04-5.94c.35-.82.09-1.76-.7-2.17"/><path fill="#b859d3" d="M23.988 9.374c-.81-.36-1.76.01-2.11.82l-1.6 3.73l-.84-2.64q-.015-.12-.06-.24l-2.17-6.43c-.28-.82-1.15-1.32-1.97-1.07c-.86.26-1.32 1.17-1.04 2.01l1.94 5.74l-.4.17l-2.7-7.29c-.3-.81-1.19-1.28-2-1.01c-.86.28-1.29 1.21-.99 2.04l2.77 7.47l-.3.12l-2.92-6.47c-.36-.79-1.27-1.2-2.07-.87c-.83.35-1.2 1.3-.83 2.11l2.92 6.45l-.43.18l-2.2-4.39a1.583 1.583 0 0 0-2.12-.69c-.78.39-1.09 1.34-.7 2.12l2.1 4.19l3.03 7.12l.02-.01l2.52 5.92a2.477 2.477 0 0 0 3.24 1.31l8.68-3.69a2.477 2.477 0 0 0 1.31-3.24l-1.93-4.53c.01-.25.02-.5.02-.76c.01-1.41.62-3.28 1.66-6.06c.3-.83-.02-1.75-.83-2.11"/><path fill="#8c42b3" d="m22.844 21.754l1.48-.629l-.332-.782l-13.22 5.62l.332.782l1.477-.628l1.686 3.983l.783-.332l-1.687-3.983l1.111-.473l1.693 3.978l.782-.333l-1.693-3.977l1.116-.474l1.695 3.975l.782-.334l-1.695-3.974l1.118-.475l1.695 3.982l.782-.332l-1.695-3.982l1.118-.476l1.685 3.98l.783-.332l-1.686-3.98l1.108-.471l1.695 3.974l.782-.334z"/></g>',
+  'boots':'<g fill="none"><path fill="#ffb02e" d="M24.99 19.88s-4.76-.64-6.05-4.36h-.01v-3.93A2.59 2.59 0 0 0 16.34 9H4.59A2.59 2.59 0 0 0 2 11.59v14.34h9.4c1.56 0 2.82.26 2.82 1.82h12.84c1.07 0 1.94.13 1.94-.94l1-.87c.01-2.97-2.1-5.51-5.01-6.06"/><path fill="#7d4533" d="M2 13.84v-2.25A2.59 2.59 0 0 1 4.59 9h6.27v2.91c0 1.07-.87 1.93-1.93 1.93zm16.619-.82a.69.69 0 1 0-.018-1.38l-2.4.03a.69.69 0 0 0 .018 1.38zM30 25.93v1.61c0 .46.03.62-.11.95c-.21.8-.92 1.4-1.74 1.49c-.93.1-1.76-.44-2.09-1.23h-1.04a2.03 2.03 0 0 1-3.74 0h-1.04a2.03 2.03 0 0 1-3.74 0h-1.04a2.03 2.03 0 0 1-3.74 0h-1.04a2.03 2.03 0 0 1-3.74 0H5.9a2.031 2.031 0 0 1-3.9-.79v-2.03zM19.3 15.539a.69.69 0 0 1-.678.701l-2.4.04a.69.69 0 1 1-.024-1.38l2.4-.04a.69.69 0 0 1 .702.679"/></g>',
+  'sunscreen':'<g fill="none"><path fill="#f8312f" d="M14 6.5V4h4v2.5c.003.5.504.64.504.64L16 8.5l-2.505-1.358S14.001 7 14 6.5"/><path fill="#fbb8ab" d="M7 15a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8v11a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4z"/><path fill="#f3eef8" d="M17 14s-1-2-2 0c0 0-3 4.5-3 7.5c0 1 .5 3.5 4 3.5s4-2.5 4-3.5c0-3-3-7.5-3-7.5"/><path fill="#ff8687" d="M14 5c-2-1-1-3 1-3c1 0 6 1 6 1c1.5.5 1 2 0 2z"/></g>',
+  'ticket':'<g fill="none"><path fill="#f9c23c" d="M27.81 9H22.7c-.25 0-.46.174-.53.42c-.19.665-.8 1.157-1.51 1.157s-1.32-.481-1.51-1.157a.56.56 0 0 0-.53-.42H4.19C2.98 9 2 10.003 2 11.242v10.516C2 22.997 2.98 24 4.19 24h14.43c.25 0 .46-.174.53-.42c.19-.665.8-1.157 1.51-1.157s1.32.481 1.51 1.157c.07.246.28.42.53.42h5.11c1.21 0 2.19-1.003 2.19-2.242V11.242C30 10.003 29.02 9 27.81 9m-7.15 11.642c-.87 0-1.66-.743-1.66-1.634s.79-1.602 1.66-1.602s1.596.711 1.596 1.602c0 .89-.726 1.634-1.596 1.634m0-5.038c-.87 0-1.648-.727-1.648-1.618c0-.89.778-1.617 1.648-1.617s1.621.727 1.621 1.617c0 .891-.751 1.618-1.621 1.618"/><path fill="#d3883e" d="M10.116 14H5.884C5.395 14 5 13.569 5 13.035s.395-.965.884-.965h4.232c.489 0 .884.431.884.965c0 .545-.395.965-.884.965m-4.532 5h9.842c.313 0 .584-.223.574-.5c0-.277-.26-.5-.584-.5H5.584c-.323 0-.584.223-.584.5s.26.5.584.5m0 2h9.842c.313 0 .584-.232.574-.5c0-.277-.26-.5-.584-.5H5.584c-.323 0-.584.223-.584.5s.26.5.584.5m19.155-4h2.522c.41 0 .739.33.739.739v2.522c0 .41-.33.739-.739.739H24.74a.737.737 0 0 1-.739-.739V17.74c0-.41.33-.739.739-.739"/></g>',
+  'underwear':'<path fill="#2f86f6" d="M5 8h22l2.300 15.300a1.500 1.500 0 0 1-1.500 1.700h-8.500a1.500 1.500 0 0 1-1.400-1.100L16 18l-1.900 5.900a1.500 1.500 0 0 1-1.400 1.100H4.200a1.500 1.500 0 0 1-1.500-1.700z"/><path fill="#1a5fc0" d="M3 21.500h11.900l-.8 2.400a1.500 1.500 0 0 1-1.400 1.100H4.200a1.500 1.500 0 0 1-1.500-1.700zM29 21.500H17.100l.8 2.400a1.500 1.500 0 0 0 1.400 1.100h8.500a1.500 1.500 0 0 0 1.500-1.700z"/><path stroke="#1a5fc0" stroke-width="1.200" stroke-linecap="round" d="M16 11v7M13 11v3.500q0 1.500 3 2.500"/><rect width="23" height="4.500" x="4.500" y="6" fill="#ffd166" rx="1.300"/>',
+  'socks':'<g fill="none"><path fill="#46a4fb" fill-rule="evenodd" d="M26.505 7.82a2 2 0 0 0-2-2h-4.69a2 2 0 0 0-1.924 1.448l4.192.355l4.344-.355a2 2 0 0 1 .078.551v.526L22.082 8l-4.269.346v.927l4.269.383l4.421-.383v1.078l-4.421-.288l-4.269.288v6.596c0 1.011-.337 2.017-1.025 2.757l-2.61 2.899c-.264.295-.58.705-.765 1.062c.167 1.401 4.968 6.59 6.086 5.43l5.623-5.743a5 5 0 0 0 1.382-3.45zm0 11.788l-4.678.39c-1.406 0 1.517 3.683 2.764 3.911l.532-.558a5 5 0 0 0 1.382-3.45z" clip-rule="evenodd"/><path fill="#3f5fff" d="M26.504 9.272h-8.652v1.078h8.652zm-.077-2.005q.076.264.077.551v.526h-8.652v-.526q0-.287.076-.551zm.077 12.232h-4.945c-.154 0-.282.228-.282.381c.13 1.775 1.489 3.635 3.285 4.026c1.016-1 1.942-2.353 1.942-4.006zm-13.157 4.078c-.817 1.577-.984 3.54.396 4.924c1.952 1.96 4.898 1.435 5.85.498c.1-1.849-1.304-4.117-3.023-4.872c-1.175-.462-2.09-.802-3.223-.55"/><path fill="#f9c23c" fill-rule="evenodd" d="M19.192 4.163a2 2 0 0 0-2-2h-4.69a2 2 0 0 0-1.923 1.449l4.191.355l4.345-.355a2 2 0 0 1 .077.551v.526l-4.422-.346l-4.268.346v.927L14.77 6l4.422-.383v1.078l-4.422-.289l-4.268.289v6.596c0 1.01-.337 2.017-1.025 2.757l-2.61 2.898c-.265.296-.58.706-.765 1.063c.199 1.676 4.804 5.187 5.785 5.304c-.139-.051.248.143.248.156v.043c.221-.146.503-.267.685-.456l4.99-5.36a5 5 0 0 0 1.382-3.45zm0 11.789l-4.678.389c-1.405 0 1.517 3.683 2.764 3.912l.533-.558a5 5 0 0 0 1.381-3.45z" clip-rule="evenodd"/><path fill="#3f5fff" d="M19.191 5.616H10.5v1.078h8.691zm-.077-2.006q.076.264.077.552v.526H10.5v-.526q.001-.287.077-.552zm.117 12.342h-4.985a.276.276 0 0 0-.281.272a4.1 4.1 0 0 0 3.353 4.03l.532-.559a5 5 0 0 0 1.381-3.45zM6.07 20.088c-.817 1.577-.86 3.62.52 5.003c1.952 1.96 5.32 1.25 6.405-.172c.099-1.848-1.659-3.856-3.378-4.611c-1.175-.463-2.414-.473-3.547-.22"/></g>',
+  'pants':'<g fill="none"><path fill="#00a6ed" d="M14.996 11L12.57 28a1.34 1.34 0 0 1-1.54 1l-3.35-.5A1.35 1.35 0 0 1 6.57 27L9.13 2.829a.92.92 0 0 1 .87-.83h11.91a.93.93 0 0 1 .92.82L25.42 27a1.36 1.36 0 0 1-1.11 1.54L21 29.1a1.35 1.35 0 0 1-1.58-1.1l-2.424-17z"/><path fill="#0074ba" d="M16.01 3.62a.51.51 0 1 0 0-1.02a.51.51 0 0 0 0 1.02M15 11.008h2.143a.85.85 0 0 0 .86-.85l.009-5.146H20c-.023 1.088.33 2.23 1 3.088a5 5 0 0 0 2.535 1.398l-.099-1.067l-.163-.054A4 4 0 0 1 21.8 7.45c-.529-.676-.811-1.58-.8-2.438h2.062l-.105-1.008H8.996l-.098 1.008H11c-.002.855-.294 1.752-.83 2.418a4 4 0 0 1-1.632.978c-.053.468-.07.664-.082.815c-.007.08-.013.149-.023.24A5 5 0 0 0 10.92 8.08c.688-.849 1.066-1.976 1.07-3.068h5.012v4.732a.26.26 0 0 1-.24.26H15.69s-.7.004-.7.844zM25.195 26.68l-5.54.946a.62.62 0 0 0-.507.715l.202 1.183a.62.62 0 0 0 .716.507l5.54-.946a.62.62 0 0 0 .506-.715l-.201-1.183a.62.62 0 0 0-.716-.507M6.392 29.097l5.54.946a.62.62 0 0 0 .715-.507l.202-1.183a.62.62 0 0 0-.507-.715l-5.54-.946a.62.62 0 0 0-.715.507l-.202 1.183a.62.62 0 0 0 .507.715"/></g>',
+  'tshirts':'<g fill="none"><path fill="#86d72f" d="m29.696 12.33l-4.99-2.88c-.5-.29-1.07-.44-1.65-.44H8.936c-.317 0-.632.045-.934.133C6 9.73 4.09 11.295 2.296 12.33a.6.6 0 0 0-.22.81l2.79 4.83a.6.6 0 0 0 .81.22L8 16.848v12.398c0 .42.34.75.75.75h14.496c.42 0 .75-.34.75-.75v-12.39l2.3 1.334c.29.16.65.07.81-.22l2.79-4.83c.19-.28.09-.64-.2-.81"/><path fill="#44911b" d="M11.484 9.01v.116c0 2.432 2.028 4.41 4.522 4.41s4.523-1.978 4.523-4.41V9.01z"/><path fill="#c3ef3c" d="M24 16H8v3h16z"/><path fill="#00d26a" d="M12.008 9.01c0 2.198 1.794 3.98 3.992 3.98s4-1.782 4-3.98h1.008c0 2.75-2.258 4.98-5.008 4.98s-5.008-2.23-5.008-4.98z"/></g>',
+  'pajamas':'<g fill="none"><path fill="#fcd53f" d="M23.41 5.632c.5 2.04.56 4.26.02 6.56c-1.26 5.33-5.64 9.51-11.02 10.48c-2.91.53-5.68.13-8.09-.92c-.56-.25-1.09.39-.8.93c2.65 4.88 8.11 8 14.22 7.19c6.23-.83 11.22-5.91 11.97-12.15c.6-5.18-1.6-9.86-5.28-12.75c-.47-.36-1.16.08-1.02.66"/><path fill="#f9c23c" d="M27.87 12.562a1.57 1.57 0 1 1-3.14 0a1.57 1.57 0 0 1 3.14 0m-12.92 12.88a1.57 1.57 0 1 1-3.14 0a1.57 1.57 0 0 1 3.14 0m11.85-6.47a.99.99 0 1 0 0-1.98a.99.99 0 0 0 0 1.98m-2 3.01a3 3 0 1 1-6 0a3 3 0 0 1 6 0"/></g>',
+  'sneakers':'<g fill="none"><path fill="#635994" d="M18.5 11.41L14.79 7.7l.43-.43c1.51-1.51 4.08-.9 4.75 1.12l1.71 4.5z"/><path fill="#9b9b9b" d="m26.32 23.53l-5.05-11.79c-.26-.61-.17-.7-.64-1.17l-.52-.52c-.41-.41-1.08-.41-1.49 0s-1.08.41-1.49 0L12.7 5.61c-.41-.41-.41-1.08 0-1.49s.41-1.08 0-1.49l-.02-.02c-.82-.82-2.16-.82-2.98 0L2.35 9.97c-.45.45-.45 1.18 0 1.63l20.82 17.24c.45.45 4.67.86 5.12.41l.82-.56c3.09-2.72-2.04-3.42-2.79-5.16"/><path fill="#e6e6e6" fill-rule="evenodd" d="M18.74 14.1c-.19-.19-.31-.45-.31-.74c0-.58.47-1.05 1.05-1.05h2.44a1.05 1.05 0 1 1 0 2.1h-2.44c-.28 0-.55-.12-.74-.31m1.59 3.34c-.19-.19-.31-.45-.31-.74c0-.58.47-1.05 1.05-1.05h2.44a1.05 1.05 0 1 1 0 2.1h-2.44c-.28 0-.55-.12-.74-.31m1.01 2.79c0 .29.12.55.31.74s.45.3.74.31h2.44a1.05 1.05 0 1 0 0-2.1h-2.44c-.58 0-1.05.47-1.05 1.05" clip-rule="evenodd"/><path fill="#635994" d="m7.34 4.97l5.01 5.11a6.48 6.48 0 0 1 1.84 4.53l-.01 2.93L4.2 8.07z"/><path fill="#bebebe" d="M26.2 29.8s-4-.4-8.93-3.73C12.94 23.16 2.35 11.6 2.35 11.6c-.46-.46-.46-1.21 0-1.67l2.91-2.91s9.05 8.56 10.46 12.95c2.54 7.96 13.52 8.69 13.52 8.69l-.7.7c-.46.46-1.09.64-2.34.44"/></g>',
+  'slippers':'<g fill="none"><path fill="#5092ff" d="M21.573 7a7.502 7.502 0 1 0-13.38 6.56C8.697 14.463 10 17.348 10 23a7 7 0 0 0 7 7a7 7 0 0 0 7-7s.145-9.57-2.427-16"/><path fill="#3f5fff" d="M11.428 9.077c-.176-1.289.368-2.492 1.291-2.978L14 8.84c1.78.536 5.056 2.15 6.502 5.192c1.558 3.278.857 6.185.311 7.23c-1.2-.951-1.386-1.575-1.604-2.603a9 9 0 0 1-.075-.44c-.216-1.391-.694-4.475-4.194-6.01a96 96 0 0 0-2.285-1.022c-.752 1.142-1.56 2.447-1.689 2.97c-.249 1.012-.249 1.23 0 2.617c.174.964.594 2.52.977 3.937c.167.62.328 1.214.457 1.719c-1.901.498-2.371-1.666-2.657-3.576c-.272-1.821-.527-2.644-.78-3.46l-.036-.118c-.218-2.34 1.218-4.7 2.502-6.2"/><path fill="#ffb02e" d="M20.426 12.085a9.9 9.9 0 0 0-4.987-3.611l-.383-.119a.85.85 0 0 1-.534-.489L14 6.584a.929.929 0 0 0-1.724.69l.521 1.281a.94.94 0 0 1-.126.926l-.801 1.034a8.16 8.16 0 0 0-1.614 7.141l1.003 4.012a1 1 0 0 0 1.94-.485l-1.003-4.012a6.15 6.15 0 0 1 1.216-5.383l.84-1.02a.89.89 0 0 1 .975-.248a7.92 7.92 0 0 1 5.105 7.42v2.457c0 .538.414 1.002.952 1.027a1 1 0 0 0 1.048-.999v-2.486a9.88 9.88 0 0 0-1.906-5.854"/></g>',
+  'toiletries':'<g fill="none"><path fill="#83cbff" d="M11.08 3.74a1.056 1.056 0 0 1 1.48 0a1.024 1.024 0 0 1 0 1.47L9.35 8.437l-1.107-.553l-.373-.927zm2.858 2.85a1.056 1.056 0 0 1 1.48 0a1.056 1.056 0 0 1 0 1.48L12.2 11.287l-1.23-.301l-.25-1.178z"/><path fill="#aeddff" d="M11.128 2.31a1.026 1.026 0 0 0-1.47 0L6.44 5.523l.468.989L7.92 7l3.219-3.213a1.043 1.043 0 0 0-.01-1.477m2.851 2.85a1.054 1.054 0 0 0-1.477 0L9.29 8.38l.385.956l1.092.52l3.213-3.21a1.047 1.047 0 0 0 0-1.487m1.378 2.861a1.056 1.056 0 0 1 1.48 0c.414.404.414 1.066.01 1.48l-3.218 3.217l-1.208-.456l-.272-1.023z"/><path fill="#f8312f" d="M20.72 17.324a12.3 12.3 0 0 0-3.876-2.637a12.3 12.3 0 0 1-3.876-2.636L6.609 5.629a2.086 2.086 0 0 0-2.986 0a2.137 2.137 0 0 0 0 3.016l6.062 6.122l.287.3l13.893 14.042a2.98 2.98 0 0 0 4.252 0a3.053 3.053 0 0 0 0-4.295z"/></g>',
+  'charger':'<g fill="none"><path fill="#f3ad61" d="M13 7.076c0 .506.453.924 1 .924s1-.418 1-.924V2.924C15 2.418 14.547 2 14 2s-1 .418-1 .924zm5 0c0 .506.453.924 1 .924s1-.418 1-.924V2.924C20 2.418 19.547 2 19 2s-1 .418-1 .924z"/><path fill="#533566" d="M11.06 9.935A1.5 1.5 0 0 1 10 8.5c0-.83.67-1.5 1.5-1.5h10c.83 0 1.5.67 1.5 1.5c0 .65-.412 1.203-.99 1.411v3.359A5.48 5.48 0 0 1 19 18.166v3.918c0 .507-.41.916-.916.916H18v7h-3v-7h-.084a.915.915 0 0 1-.916-.916v-3.958a5.48 5.48 0 0 1-2.94-4.856z"/><path fill="#c790f1" d="M15 12h3c.27 0 .5-.23.5-.5c0-.28-.23-.5-.5-.5h-3c-.28 0-.5.23-.5.5s.23.5.5.5m0 2h3c.27 0 .5-.22.5-.5c0-.27-.23-.5-.5-.5h-3c-.28 0-.5.23-.5.5c0 .28.23.5.5.5"/></g>',
+  'medicine':'<g fill="none"><path fill="#fcd53f" d="m21.415 21.405l-6.39 6.39a7.63 7.63 0 0 1-10.79 0a7.63 7.63 0 0 1 0-10.79l6.39-6.39l8.642 2.585z"/><path fill="#f8312f" d="m10.635 10.625l6.39-6.39a7.63 7.63 0 0 1 10.79 0a7.63 7.63 0 0 1 0 10.79l-6.39 6.39z"/><path fill="#f4f4f4" d="M26 12a2 2 0 1 0 0-4a2 2 0 0 0 0 4"/></g>',
+  'warm-jacket':'<g fill="none"><path fill="#8c5543" d="M19 6.01h-7V12h7z"/><path fill="#ffdea7" d="M8.023 19.965L6.274 22.83a.61.61 0 0 1-.84.24l-3.12-1.72a.617.617 0 0 1-.26-.79L8.795 7.348C9.345 6.338 10.023 6 11.12 6h.858l3.63 6.795l3.4-6.783h1.46c1.567 0 2.417 1.038 2.967 2.048l6.38 12.5c.13.29.02.63-.26.79l-3.12 1.72a.61.61 0 0 1-.84-.24l-1.59-2.843V29a.98.98 0 0 1-1 .992H9.016c-.575 0-1.028-.4-1.028-.98z"/><path fill="#e19747" d="M9.944 10.77c-.2.16-.21.46-.02.64l5.1 4.592c.613-.712.75-.85 1.82-2.312L12.004 6h-.71c-.72 0-1.35.5-1.53 1.2l-.4 1.76c-.1.39.2.77.6.77c0 0 .75.03.84.05c.09.01.13.12 0 .24c-.12.13-.51.47-.51.47z"/><path fill="#8c5543" d="M16.502 19.004a.502.502 0 1 0 0-1.004a.502.502 0 0 0 0 1.004m0 3a.502.502 0 1 0 0-1.004a.502.502 0 0 0 0 1.004M17 24.5a.5.5 0 1 1-1 0a.5.5 0 0 1 1 0"/><path fill="#e19747" d="m9.076 23.684l3.718-2.2c.06-.04.206 0 .206.106v.414c0 .289-.086.512-.335.66l-2.502 1.49a.82.82 0 0 1-1.137-.29a.144.144 0 0 1 .05-.18m13.86 0l-3.73-2.2c-.06-.04-.206 0-.206.106v.414c0 .289.086.512.336.66l2.51 1.49c.39.24.91.11 1.14-.29c.03-.06.01-.14-.05-.18"/><path fill="#f3c07b" d="M14.006 15.737H15V30h-.994z"/><path fill="#f3ad61" d="M20.964 10.77c.2.16.21.46.02.64l-6.532 5.974c-.17.16-.45.04-.45-.19v-2.79c0-.26.06-.52.16-.76L18.992 6h.622c.72 0 1.35.5 1.53 1.2l.4 1.76c.1.39-.2.77-.6.77c0 0-.75.03-.84.05c-.09.01-.13.12 0 .24s.51.46.51.46z"/></g>',
+  'jacket':'<path fill="#1c8cf0" d="M11 4h10l6 3.500c.8.500 1.200 1.300 1.300 2.200L30 22.500a1.500 1.500 0 0 1-1.500 1.700h-2.700a1.500 1.500 0 0 1-1.500-1.200L23 15.500V27a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V15.500L7.700 23a1.500 1.500 0 0 1-1.500 1.200H3.500A1.500 1.500 0 0 1 2 22.500L3.700 9.700C3.800 8.800 4.200 8 5 7.500z"/><path fill="#0f5fb8" d="M2.300 20.500h5.900L7.700 23a1.500 1.500 0 0 1-1.500 1.200H3.500A1.500 1.500 0 0 1 2 22.500zM29.700 20.500h-5.900l.5 2.500a1.500 1.500 0 0 0 1.500 1.200h2.700a1.500 1.500 0 0 0 1.500-1.700zM9 26h14v1a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z"/><path stroke="#0f5fb8" stroke-linecap="round" d="M9 15.500V12M23 15.500V12"/><path fill="#ffb02e" d="M9 12.500h14v4H9z"/><path fill="#0f5fb8" d="M10.500 3h11l-1.500 6-4 1.500L12 9z"/><path fill="#1c8cf0" d="M12.500 3h7l-1 4.500L16 9l-2.500-1.500z"/><path stroke="#fff" stroke-width="1.200" stroke-linecap="round" d="M16 9.500V28"/><path stroke="#0f5fb8" stroke-width="1.200" stroke-linecap="round" d="M11 20.500l1.500 3M21 20.500l-1.500 3"/>',
+  'thermal-tops':'<path fill="#17b3a3" d="M11 4h10l6 3.500c.8.500 1.200 1.300 1.300 2.200L30 22.500a1.500 1.500 0 0 1-1.500 1.700h-2.700a1.500 1.500 0 0 1-1.500-1.200L23 15.500V27a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V15.500L7.700 23a1.500 1.500 0 0 1-1.500 1.200H3.500A1.500 1.500 0 0 1 2 22.500L3.700 9.700C3.800 8.800 4.200 8 5 7.500z"/><path fill="#0c8579" d="M2.300 20.500h5.900L7.700 23a1.500 1.500 0 0 1-1.500 1.200H3.500A1.500 1.500 0 0 1 2 22.500zM29.700 20.500h-5.900l.5 2.500a1.500 1.500 0 0 0 1.500 1.200h2.700a1.500 1.500 0 0 0 1.500-1.700zM9 26h14v1a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z"/><path stroke="#0c8579" stroke-linecap="round" d="M9 15.500V12M23 15.500V12"/><path fill="#0c8579" d="M10.500 4c0 3.200 2.300 5.500 5.500 5.500S21.500 7.200 21.500 4H19c0 1.900-1.100 3-3 3s-3-1.100-3-3z"/><path stroke="#7fe3d7" stroke-width=".9" stroke-linecap="round" d="M12.500 12v11.500M16 12v11.500M19.500 12v11.500"/>',
+  'fleece':'<path fill="#6a35b8" d="M9 9c0-5 3-7.500 7-7.500S23 4 23 9l-7 3z"/><path fill="#9b5de5" d="M11 4h10l6 3.500c.8.500 1.200 1.300 1.300 2.200L30 22.500a1.500 1.500 0 0 1-1.500 1.700h-2.700a1.500 1.500 0 0 1-1.500-1.200L23 15.500V27a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V15.500L7.700 23a1.500 1.500 0 0 1-1.500 1.200H3.500A1.500 1.500 0 0 1 2 22.500L3.700 9.700C3.800 8.800 4.200 8 5 7.500z"/><path fill="#6a35b8" d="M2.300 20.500h5.900L7.700 23a1.500 1.500 0 0 1-1.500 1.200H3.500A1.500 1.500 0 0 1 2 22.500zM29.700 20.500h-5.900l.5 2.500a1.500 1.500 0 0 0 1.500 1.200h2.700a1.500 1.500 0 0 0 1.500-1.700zM9 26h14v1a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z"/><path stroke="#6a35b8" stroke-linecap="round" d="M9 15.500V12M23 15.500V12"/><path fill="#6a35b8" d="M10 5.500C10 9.500 12.500 12 16 12s6-2.500 6-6.500c-1-2-3-3-6-3s-5 1-6 3z"/><path fill="#45207f" d="M12 6c0 2.500 1.500 4 4 4s4-1.500 4-4c-.8-1-2-1.500-4-1.500S12.800 5 12 6z"/><path stroke="#fff" stroke-linecap="round" d="M14 11.500v4M18 11.500v4"/><path fill="#7c45cc" d="M12.500 18.500h7l2 5.500h-11z"/>',
+  'sweaters':'<path fill="#e8364f" d="M11 4h10l6 3.500c.8.500 1.200 1.300 1.300 2.200L30 22.500a1.500 1.500 0 0 1-1.500 1.700h-2.700a1.500 1.500 0 0 1-1.500-1.200L23 15.500V27a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V15.500L7.700 23a1.500 1.500 0 0 1-1.500 1.200H3.500A1.500 1.500 0 0 1 2 22.500L3.700 9.700C3.800 8.800 4.200 8 5 7.500z"/><path fill="#ad1f36" d="M2.300 20.500h5.900L7.700 23a1.500 1.500 0 0 1-1.500 1.200H3.500A1.500 1.500 0 0 1 2 22.500zM29.700 20.500h-5.900l.5 2.500a1.500 1.500 0 0 0 1.500 1.200h2.700a1.500 1.500 0 0 0 1.500-1.700zM9 26h14v1a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z"/><path stroke="#ad1f36" stroke-linecap="round" d="M9 15.500V12M23 15.500V12"/><path fill="#ad1f36" d="M10.500 4c0 3.200 2.300 5.500 5.500 5.500S21.500 7.200 21.500 4H19c0 1.900-1.100 3-3 3s-3-1.100-3-3z"/><path fill="none" stroke="#fff" stroke-width="1.300" stroke-linejoin="round" d="M9 16l2.300-2.500 2.400 2.500 2.300-2.500 2.300 2.500 2.400-2.500L23 16"/><path fill="none" stroke="#ffd166" stroke-width="1.300" stroke-linejoin="round" d="M9 21l2.300-2.500 2.400 2.500 2.300-2.500 2.300 2.500 2.400-2.500L23 21"/>',
+  'snowpants':'<path fill="#ff7a2f" d="M8 4h16l2.800 23.300A1.500 1.500 0 0 1 25.300 29h-5.500a1.500 1.500 0 0 1-1.500-1.200L16 14l-2.300 13.800a1.500 1.500 0 0 1-1.500 1.200H6.700a1.500 1.500 0 0 1-1.500-1.700z"/><path fill="#c94f0d" d="M8.200 3h15.600l.5 4H7.700zM5.500 25h8.700l-.5 2.800a1.500 1.500 0 0 1-1.500 1.200H6.700a1.500 1.500 0 0 1-1.500-1.700zM26.500 25h-8.700l.5 2.800a1.500 1.500 0 0 0 1.500 1.200h5.500a1.500 1.500 0 0 0 1.500-1.700z"/><rect width="4" height="2.400" x="14" y="3.800" fill="#ffd166" rx=".6"/><path stroke="#ffd166" stroke-width="1.200" stroke-linecap="round" d="M9.500 11l-.7 6M22.500 11l.7 6"/>',
+  'thermal-bottoms':'<path fill="#17b3a3" d="M9.500 4h13l1.500 23.500a1.400 1.400 0 0 1-1.400 1.500h-3.300a1.400 1.400 0 0 1-1.400-1.200L16 14l-1.900 13.800a1.400 1.400 0 0 1-1.400 1.200H9.400A1.400 1.400 0 0 1 8 27.500z"/><path fill="#0c8579" d="M10 3h12a.8.8 0 0 1 .8.800L23 7H9l.2-3.200A.8.8 0 0 1 10 3zM8.200 25h6.300l-.4 2.800a1.400 1.400 0 0 1-1.400 1.200H9.400A1.400 1.400 0 0 1 8 27.500zM23.800 25h-6.300l.4 2.800a1.400 1.400 0 0 0 1.400 1.200h3.300a1.400 1.400 0 0 0 1.400-1.500z"/><path stroke="#7fe3d7" stroke-width=".9" stroke-linecap="round" d="M12 10l-.7 12M20 10l.7 12"/>',
+  'balaclava':'<path fill="#3b4a6b" d="M16 2C9.500 2 6 6.800 6 13v8c0 2.800-.8 4.800-2 6.500C8 31 24 31 28 27.500c-1.200-1.700-2-3.700-2-6.500v-8C26 6.800 22.500 2 16 2z"/><path fill="#5a6d96" d="M16 2C9.500 2 6 6.800 6 13v2C7.500 7.500 11 5 16 5s8.500 2.500 10 10v-2C26 6.800 22.500 2 16 2z"/><rect width="16" height="7.500" x="8" y="10" fill="#ffc83d" rx="3.700"/><circle cx="12.500" cy="13.800" r="1.500" fill="#2b2136"/><circle cx="19.500" cy="13.800" r="1.500" fill="#2b2136"/><path fill="none" stroke="#5a6d96" stroke-width="1.200" stroke-linecap="round" d="M13 21.500h6M8 25.500q8 2.500 16 0"/>',
+  'beanie':'<circle cx="16" cy="5.500" r="3.700" fill="#ffd166"/><path fill="#e63980" d="M5 22C5 13.500 9.300 8 16 8s11 5.500 11 14z"/><path fill="#fff" d="M6.300 15.500C6 16.800 5.600 18 5.400 19.500h21.200c-.2-1.500-.6-2.700-.9-4z"/><rect width="26" height="7.500" x="3" y="20" fill="#b51f60" rx="2.600"/><path stroke="#e63980" stroke-width="1.200" stroke-linecap="round" d="M8 22v3.500M12 22v3.500M16 22v3.500M20 22v3.500M24 22v3.500"/>',
+  'snow-socks':'<g fill="none"><path fill="#e0457b" fill-rule="evenodd" d="M26.505 7.82a2 2 0 0 0-2-2h-4.69a2 2 0 0 0-1.924 1.448l4.192.355l4.344-.355a2 2 0 0 1 .078.551v.526L22.082 8l-4.269.346v.927l4.269.383l4.421-.383v1.078l-4.421-.288l-4.269.288v6.596c0 1.011-.337 2.017-1.025 2.757l-2.61 2.899c-.264.295-.58.705-.765 1.062c.167 1.401 4.968 6.59 6.086 5.43l5.623-5.743a5 5 0 0 0 1.382-3.45zm0 11.788l-4.678.39c-1.406 0 1.517 3.683 2.764 3.911l.532-.558a5 5 0 0 0 1.382-3.45z" clip-rule="evenodd"/><path fill="#ff8a3d" d="M26.504 9.272h-8.652v1.078h8.652zm-.077-2.005q.076.264.077.551v.526h-8.652v-.526q0-.287.076-.551zm.077 12.232h-4.945c-.154 0-.282.228-.282.381c.13 1.775 1.489 3.635 3.285 4.026c1.016-1 1.942-2.353 1.942-4.006zm-13.157 4.078c-.817 1.577-.984 3.54.396 4.924c1.952 1.96 4.898 1.435 5.85.498c.1-1.849-1.304-4.117-3.023-4.872c-1.175-.462-2.09-.802-3.223-.55"/><path fill="#c2185b" fill-rule="evenodd" d="M19.192 4.163a2 2 0 0 0-2-2h-4.69a2 2 0 0 0-1.923 1.449l4.191.355l4.345-.355a2 2 0 0 1 .077.551v.526l-4.422-.346l-4.268.346v.927L14.77 6l4.422-.383v1.078l-4.422-.289l-4.268.289v6.596c0 1.01-.337 2.017-1.025 2.757l-2.61 2.898c-.265.296-.58.706-.765 1.063c.199 1.676 4.804 5.187 5.785 5.304c-.139-.051.248.143.248.156v.043c.221-.146.503-.267.685-.456l4.99-5.36a5 5 0 0 0 1.382-3.45zm0 11.789l-4.678.389c-1.405 0 1.517 3.683 2.764 3.912l.533-.558a5 5 0 0 0 1.381-3.45z" clip-rule="evenodd"/><path fill="#ff8a3d" d="M19.191 5.616H10.5v1.078h8.691zm-.077-2.006q.076.264.077.552v.526H10.5v-.526q.001-.287.077-.552zm.117 12.342h-4.985a.276.276 0 0 0-.281.272a4.1 4.1 0 0 0 3.353 4.03l.532-.559a5 5 0 0 0 1.381-3.45zM6.07 20.088c-.817 1.577-.86 3.62.52 5.003c1.952 1.96 5.32 1.25 6.405-.172c.099-1.848-1.659-3.856-3.378-4.611c-1.175-.463-2.414-.473-3.547-.22"/></g>'
+};
+const pine = (x, y, h, c) => `<path fill="#6b4226" d="M${x-2} ${y-4}h4v8h-4z"/><path fill="${c}" d="M${x} ${y-h}l${h*.2} ${h*.38}h-${h*.08}l${h*.16} ${h*.3}h-${h*.08}l${h*.14} ${h*.27}h-${h*.68}l${h*.14}-${h*.27}h-${h*.08}l${h*.16}-${h*.3}h-${h*.08}z"/><path fill="#fff" d="M${x} ${y-h}l${h*.1} ${h*.19}-${h*.1}-${h*.03}-${h*.1} ${h*.03}z"/>`;
+const dots = (a, c, r) => a.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+const rider = (x, y, turn, coat, hat, board) => `<g transform="translate(${x} ${y}) rotate(${turn})" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="${board}" stroke-width="6" d="M-28 28H28"/><path stroke="#12233f" stroke-width="8" d="M-13 24-9 11 2 6 12 13 14 24"/><path stroke="${coat}" stroke-width="12" d="M1 3-4-12"/><path stroke="${coat}" stroke-width="6" d="M-4-13-23-20M-3-13 15-22"/><circle cx="-6" cy="-27" r="8" fill="${hat}" stroke="none"/><path stroke="#fff" stroke-width="4" d="M-3-27H2"/></g>`;
+const scenes = {
+  diego: `<g class="one"><circle cx="640" cy="52" r="27" fill="#ffd23f"/></g>
+    <path fill="#5b8df0" d="M0 210V110L120 50 230 120 350 48 470 125 600 70 730 120 860 45 1000 115V210Z"/>
+    <path fill="#1748b0" d="M130 210 400 62 660 210ZM560 210 800 80 1000 200V210Z"/>
+    <path fill="#fff" d="M325 103 400 62 470 102 446 116 420 98 396 122 368 102 346 118ZM738 114 800 80 858 115 834 126 806 106 780 130 760 114Z"/>
+    <path fill="var(--bg)" d="M0 210V150Q200 130 420 178T740 178 1000 160V210Z"/>
+    ${pine(352,178,40,'#0f3585')}${pine(690,190,50,'#0f3585')}${pine(180,160,46,'#0f3585')}${pine(880,178,52,'#0f3585')}
+    <g class="one">${rider(560,118,-16,'#ff6b2c','#e63973','#ffd23f')}</g>`,
+  santi: `${dots([[330,40],[420,62],[512,34],[590,58],[672,38],[220,50],[120,30],[780,56],[900,34]],'#fff',3)}
+    <path fill="#4bae7c" d="M0 210V90C120 90 170 122 290 112S480 60 600 62 760 104 860 100 940 88 1000 88V210Z"/>
+    <path fill="#0c5e36" d="M0 210V150Q170 100 360 145T700 138 1000 130V210Z"/>
+    ${[40,95,150,215,265,730,785,840,900,960].map((x,i)=>pine(x,172,62+i%3*14,i%2?'#0a4a2b':'#1c8f57')).join('')}
+    ${pine(335,180,92,'#0a4a2b')}${pine(668,182,98,'#0a4a2b')}
+    <g class="one" transform="translate(50)"><path fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round" d="M539 92q-10-10 0-20t0-20"/>
+    <path fill="#8a4b25" d="M446 134H562V188H446Z"/><path stroke="#6d3818" stroke-width="2" d="M446 146H562M446 158H562M446 170H562"/>
+    <path fill="#b5342c" d="M531 96h16v34h-16z"/><path fill="#fff" d="M432 140 504 92 576 140 568 146 504 108 440 146Z"/><path fill="#8a4b25" d="M452 139 504 107 556 139Z"/>
+    <path fill="#ffd23f" d="M458 150h22v18h-22zM528 150h22v18h-22z"/><path stroke="#6d3818" stroke-width="2" d="M469 150v18M539 150v18"/><path fill="#b5342c" d="M494 152h20v36h-20z"/></g>
+    <path fill="var(--bg)" d="M0 210V172Q180 160 380 182T720 182 1000 170V210Z"/>
+    <g class="one">${rider(415,112,14,'#ffd23f','#ff6b2c','#ff5f7e')}</g>`,
+  mari: `<path fill="none" stroke="#ff8fc7" stroke-opacity=".6" stroke-width="16" d="M0 40C130 40 200 64 330 62S540 38 680 32 880 30 1000 30"/><path fill="none" stroke="#63e6d8" stroke-opacity=".6" stroke-width="11" d="M0 64C130 64 200 88 330 86S540 62 680 56 880 54 1000 54"/>
+    ${dots([[322,30],[404,36],[470,24],[546,30],[230,28],[120,44],[790,26],[900,20]],'#fff',2.5)}
+    <g class="one"><circle cx="640" cy="50" r="25" fill="#ffe9a8"/><circle cx="632" cy="44" r="5" fill="#f3d583"/><circle cx="648" cy="58" r="4" fill="#f3d583"/></g>
+    <path fill="#a67ee6" d="M0 210V110C110 110 160 132 270 124S430 90 540 90 720 122 830 116 930 104 1000 104V210Z"/><path fill="#5a2aa3" d="M0 210V170Q170 104 370 152T720 138 1000 144V210Z"/>
+    ${pine(400,184,62,'#3f1b7a')}${pine(672,182,66,'#3f1b7a')}${pine(160,170,60,'#3f1b7a')}${pine(850,176,68,'#3f1b7a')}
+    <path fill="var(--bg)" d="M0 210V176Q200 150 420 180T760 178 1000 172V210Z"/>
+    <g class="one">${rider(468,112,-18,'#ff5fa8','#ffd23f','#63e6d8')}</g>
+    <g class="one" transform="translate(18)"><circle cx="560" cy="166" r="24" fill="#fff"/><circle cx="560" cy="132" r="17" fill="#fff"/><path stroke="#ff5fa8" stroke-width="7" stroke-linecap="round" fill="none" d="M547 146q13 7 26 0M570 148l5 17"/><path fill="#26124d" d="M543 119h34v-5h-7V97h-20v17h-7z"/><path fill="#63e6d8" d="M550 108h20v5h-20z"/><circle cx="554" cy="130" r="2.300" fill="#26124d"/><circle cx="566" cy="130" r="2.300" fill="#26124d"/><path fill="#ff8a2b" d="M560 133l15 4-15 3z"/><path stroke="#6b4226" stroke-width="4" stroke-linecap="round" d="M538 158 518 144M582 158 603 142"/><circle cx="560" cy="162" r="2.500" fill="#26124d"/><circle cx="560" cy="172" r="2.500" fill="#26124d"/></g>`
+};
+const KEY = 'snow-packing-1', $ = id => document.getElementById(id);
+let done = {}, who = 'diego', undo = null;
+try { done = JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)) } catch (e) {} };
+const count = () => {
+  const ids = lists[who].flatMap(g => g[1]).filter(i => !i[4]).map(i => who + '-' + i[0]);
+  const n = ids.filter(i => done[i]).length, l = ids.length - n;
+  $('left').textContent = l ? l + ' left to pack' : 'All packed!';
+  $('fill').style.width = n / ids.length * 100 + '%';
+  $('reset').textContent = undo ? 'Undo' : 'Uncheck all';
+};
+const draw = () => {
+  document.body.dataset.who = who;
+  // The scene repeats, mirrored, to both sides so it fills any width; the .one parts appear only in the middle.
+  $('scene').innerHTML = [-2, -1, 1, 2, 0].map(k => `<g data-k="${k}" transform="${k % 2 ? `translate(${(k + 1) * 1000}) scale(-1 1)` : `translate(${k * 1000})`}">${scenes[who]}</g>`).join('');
+  $('scene').querySelectorAll('g:not([data-k="0"]) > .one').forEach(e => e.remove());
+  for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.p === who);
+  $('lists').innerHTML = lists[who].map(([t, items]) => `<section><h2>${t}</h2>` + items.map(([id, name, q, note, opt]) =>
+    `<label><input type="checkbox" id="${who}-${id}"${done[who + '-' + id] ? ' checked' : ''}><svg class="ic" viewBox="0 0 32 32" aria-hidden="true">${icons[id]}</svg><span><b>${name} ${opt ? '<em>Optional</em>' : ''}</b>${note ? `<small>${note}</small>` : ''}</span>${q === 1 ? '' : `<i>${q > 1 ? '×' + q : q}</i>`}</label>`).join('') + '</section>').join('');
+  count();
+};
+const route = () => { const h = location.hash.slice(1); if (lists[h]) who = h; undo = null; draw() };
+$('tabs').addEventListener('click', e => {
+  const p = e.target.dataset.p;
+  if (!p) return;
+  who = p; undo = null; draw();
+  try { location.hash = p } catch (e) {}
+});
+$('lists').addEventListener('change', e => {
+  if (e.target.checked) done[e.target.id] = 1; else delete done[e.target.id];
+  undo = null; save(); count();
+});
+$('reset').addEventListener('click', () => {
+  if (undo) { done = undo; undo = null }
+  else { undo = { ...done }; for (const k in done) if (k.startsWith(who + '-')) delete done[k] }
+  save(); draw();
+});
+addEventListener('hashchange', () => { if (location.hash.slice(1) !== who) route() });
+route();
+}
+</script>
+</body>
+</html>
